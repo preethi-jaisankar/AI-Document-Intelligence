@@ -1,4 +1,4 @@
-
+﻿
 import streamlit as st
 import requests
 
@@ -203,6 +203,18 @@ with st.sidebar:
     )
 
 
+from comparison_dashboard import render_comparison_dashboard
+
+workspace = st.sidebar.radio(
+    "Select Workspace",
+    ["Document Q&A", "Compare Documents"]
+)
+
+if workspace == "Compare Documents":
+    render_comparison_dashboard()
+    st.stop()
+
+
 # Main application
 
 st.title("🧠 AI Document Intelligence Assistant")
@@ -297,3 +309,4 @@ if question:
             st.error(
                 f"Unable to generate answer: {error}"
             )
+
