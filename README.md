@@ -229,3 +229,40 @@ The current application is a local single-user demonstration, not an access-cont
 Run the regression suite with Python 3.11:
 
     python -m pytest tests -v
+
+## Performance Evaluation
+
+The system was evaluated using eight synthetic
+documents and fourteen benchmark questions.
+
+| Metric | Result |
+|---|---:|
+| Recall@3 | 100% |
+| Hit@3 | 100% |
+| MRR@3 | 0.95 |
+| Exact Match Accuracy | 90% |
+| Unsupported Question Abstention | 100% |
+| False Abstention Rate | 10% |
+| Document Scope Compliance | 100% |
+| Mean QA Latency | 964.81 ms |
+
+### Retrieval Comparison
+
+| Method | Recall@3 | MRR@3 | Mean Latency |
+|---|---:|---:|---:|
+| Semantic Search | 100% | 0.95 | 147.62 ms |
+| Hybrid Search | 100% | 0.95 | 76.51 ms |
+
+### Reproduce the Evaluation
+
+    python evaluation/benchmark.py
+
+Detailed results are available in evaluation/results.json.
+
+### Evaluation Limitations
+
+This benchmark uses a small synthetic dataset.
+Results do not establish production-level accuracy.
+Latency depends on hardware, caching and model warm-up.
+Conservative relevance filtering may reject valid questions.
+

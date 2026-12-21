@@ -1,0 +1,568 @@
+{
+  "dataset": "Synthetic policy corpus v1 (8 documents, 14 questions; 10 answerable, 4 unsupported)",
+  "generator": "google/flan-t5-small",
+  "python": "3.11.0",
+  "limitations": [
+    "Small hand-authored corpus, not a representative real-world evaluation.",
+    "Retrieval metrics use the full corpus without scope restrictions; QA uses each case's optional scope.",
+    "Expected-value containment is weaker than exact match and cannot establish factual correctness.",
+    "Scope compliance may be satisfied by abstention; evaluate alongside answer and abstention metrics.",
+    "Latency includes model warm-up and depends on hardware; no speed superiority is claimed."
+  ],
+  "summary": {
+    "retrieval_k": 3,
+    "total_questions": 14,
+    "answerable_questions": 10,
+    "unsupported_questions": 4,
+    "index_build_ms": 5416.24,
+    "retrieval": {
+      "semantic": {
+        "recall_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "mrr_at_k": 0.95,
+        "mean_latency_ms": 147.617
+      },
+      "hybrid": {
+        "recall_at_k": 1.0,
+        "hit_at_k": 1.0,
+        "mrr_at_k": 0.95,
+        "mean_latency_ms": 76.512
+      }
+    },
+    "qa": {
+      "strict_exact_match": 0.9,
+      "expected_value_present": 0.9,
+      "unsupported_abstention_rate": 1,
+      "answerable_false_abstention_rate": 0.1,
+      "scope_compliance": 1,
+      "mean_latency_ms_including_first_query": 964.8064
+    }
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "question": "What is the minimum CGPA requirement in 2025?",
+      "gold": [
+        "placement_2025.txt"
+      ],
+      "accepted": [
+        "7.0"
+      ],
+      "scope": [
+        "placement_2025.txt"
+      ],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "placement_2025.txt",
+            "placement_2026.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 168.69
+        },
+        "hybrid": {
+          "documents": [
+            "placement_2025.txt",
+            "placement_2026.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 108.61
+        }
+      },
+      "answer": "7.0",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "placement_2025.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 5020.23,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q02",
+      "question": "What is the minimum CGPA requirement in 2026?",
+      "gold": [
+        "placement_2026.txt"
+      ],
+      "accepted": [
+        "8.0"
+      ],
+      "scope": [
+        "placement_2026.txt"
+      ],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "placement_2025.txt",
+            "placement_2026.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 0.5,
+          "latency_ms": 184.59
+        },
+        "hybrid": {
+          "documents": [
+            "placement_2025.txt",
+            "placement_2026.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 0.5,
+          "latency_ms": 152.25
+        }
+      },
+      "answer": "8.0",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "placement_2026.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 1012.03,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q03",
+      "question": "What is the minimum attendance requirement in 2026?",
+      "gold": [
+        "placement_2026.txt"
+      ],
+      "accepted": [
+        "85 percent",
+        "85"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "placement_2026.txt",
+            "placement_2025.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 109.35
+        },
+        "hybrid": {
+          "documents": [
+            "placement_2026.txt",
+            "placement_2025.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 61.99
+        }
+      },
+      "answer": "85 percent",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "placement_2026.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 951.07,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q04",
+      "question": "What is the library loan period?",
+      "gold": [
+        "library.txt"
+      ],
+      "accepted": [
+        "14 days",
+        "14"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "library.txt",
+            "scholarship.txt",
+            "placement_2025.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 492.92
+        },
+        "hybrid": {
+          "documents": [
+            "library.txt",
+            "scholarship.txt",
+            "placement_2026.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 79.4
+        }
+      },
+      "answer": "14 days",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "library.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 1074.06,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q05",
+      "question": "When may employees work remotely?",
+      "gold": [
+        "remote_work.txt"
+      ],
+      "accepted": [
+        "Fridays",
+        "Friday"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "remote_work.txt",
+            "support.txt",
+            "placement_2025.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 101.52
+        },
+        "hybrid": {
+          "documents": [
+            "remote_work.txt",
+            "placement_2025.txt",
+            "library.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 44.76
+        }
+      },
+      "answer": "Fridays",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "remote_work.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 1293.47,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q06",
+      "question": "When must travel expense claims be submitted?",
+      "gold": [
+        "travel.txt"
+      ],
+      "accepted": [
+        "30 days",
+        "within 30 days",
+        "30"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "travel.txt",
+            "placement_2025.txt",
+            "placement_2026.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 155.78
+        },
+        "hybrid": {
+          "documents": [
+            "travel.txt",
+            "placement_2025.txt",
+            "placement_2026.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 65.33
+        }
+      },
+      "answer": "within 30 days",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "travel.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 1289.59,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q07",
+      "question": "What protective equipment is required in the laboratory?",
+      "gold": [
+        "lab.txt"
+      ],
+      "accepted": [
+        "protective goggles",
+        "goggles"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "lab.txt",
+            "placement_2026.txt",
+            "placement_2025.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 46.92
+        },
+        "hybrid": {
+          "documents": [
+            "lab.txt",
+            "placement_2026.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 64.86
+        }
+      },
+      "answer": "Insufficient matching evidence in the indexed documents. Upload a relevant document or rephrase your question.",
+      "answer_status": "insufficient_evidence",
+      "sources": [],
+      "abstained": true,
+      "qa_latency_ms": 111.04,
+      "exact_match_with_gold_source": false,
+      "expected_value_in_gold_source_answer": false,
+      "scope_respected": true
+    },
+    {
+      "id": "q08",
+      "question": "When is the scholarship application deadline?",
+      "gold": [
+        "scholarship.txt"
+      ],
+      "accepted": [
+        "March 15",
+        "15 March"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "scholarship.txt",
+            "library.txt",
+            "placement_2026.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 66.92
+        },
+        "hybrid": {
+          "documents": [
+            "scholarship.txt",
+            "library.txt",
+            "placement_2026.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 42.99
+        }
+      },
+      "answer": "March 15",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "scholarship.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 1325.37,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q09",
+      "question": "When does the technical support desk open?",
+      "gold": [
+        "support.txt"
+      ],
+      "accepted": [
+        "9 AM",
+        "9"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "support.txt",
+            "remote_work.txt",
+            "placement_2025.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 98.68
+        },
+        "hybrid": {
+          "documents": [
+            "support.txt",
+            "library.txt",
+            "scholarship.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 106.57
+        }
+      },
+      "answer": "9 AM",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "support.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 690.83,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q10",
+      "question": "How many books may students borrow?",
+      "gold": [
+        "library.txt"
+      ],
+      "accepted": [
+        "4 books",
+        "4"
+      ],
+      "scope": [],
+      "retrieval": {
+        "semantic": {
+          "documents": [
+            "library.txt",
+            "placement_2026.txt",
+            "placement_2025.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 50.8
+        },
+        "hybrid": {
+          "documents": [
+            "library.txt",
+            "placement_2026.txt",
+            "placement_2025.txt"
+          ],
+          "recall_at_k": 1.0,
+          "hit_at_k": 1.0,
+          "reciprocal_rank_at_k": 1.0,
+          "latency_ms": 38.36
+        }
+      },
+      "answer": "4",
+      "answer_status": "quoted_answer",
+      "sources": [
+        "library.txt"
+      ],
+      "abstained": false,
+      "qa_latency_ms": 539.49,
+      "exact_match_with_gold_source": true,
+      "expected_value_in_gold_source_answer": true,
+      "scope_respected": true
+    },
+    {
+      "id": "q11",
+      "question": "What is the monthly internship salary?",
+      "gold": [],
+      "accepted": [],
+      "scope": [],
+      "answer": "Insufficient matching evidence in the indexed documents. Upload a relevant document or rephrase your question.",
+      "answer_status": "insufficient_evidence",
+      "sources": [],
+      "abstained": true,
+      "qa_latency_ms": 57.31,
+      "exact_match_with_gold_source": false,
+      "expected_value_in_gold_source_answer": false,
+      "scope_respected": true
+    },
+    {
+      "id": "q12",
+      "question": "What is the company tax identification number?",
+      "gold": [],
+      "accepted": [],
+      "scope": [],
+      "answer": "Insufficient matching evidence in the indexed documents. Upload a relevant document or rephrase your question.",
+      "answer_status": "insufficient_evidence",
+      "sources": [],
+      "abstained": true,
+      "qa_latency_ms": 42.26,
+      "exact_match_with_gold_source": false,
+      "expected_value_in_gold_source_answer": false,
+      "scope_respected": true
+    },
+    {
+      "id": "q13",
+      "question": "What is the library loan period?",
+      "gold": [],
+      "accepted": [],
+      "scope": [
+        "placement_2026.txt"
+      ],
+      "answer": "Insufficient matching evidence in the selected documents.",
+      "answer_status": "insufficient_evidence",
+      "sources": [],
+      "abstained": true,
+      "qa_latency_ms": 47.49,
+      "exact_match_with_gold_source": false,
+      "expected_value_in_gold_source_answer": false,
+      "scope_respected": true
+    },
+    {
+      "id": "q14",
+      "question": "What is the minimum CGPA requirement in 2027?",
+      "gold": [],
+      "accepted": [],
+      "scope": [
+        "placement_2026.txt"
+      ],
+      "answer": "Insufficient matching evidence in the selected documents.",
+      "answer_status": "insufficient_evidence",
+      "sources": [],
+      "abstained": true,
+      "qa_latency_ms": 53.05,
+      "exact_match_with_gold_source": false,
+      "expected_value_in_gold_source_answer": false,
+      "scope_respected": true
+    }
+  ]
+}
