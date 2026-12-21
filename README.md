@@ -159,3 +159,53 @@ M.Tech - Software Engineering
 Developed as an AI and Software Engineering
 portfolio project.
 
+
+## OCR-Powered Document Processing
+
+The application supports automatic optical character
+recognition using Tesseract OCR.
+
+### Supported Document Formats
+
+- Digital PDF documents
+- Scanned PDF documents
+- Microsoft Word documents (DOCX)
+- Plain text documents (TXT)
+- PNG images
+- JPG and JPEG images
+
+### OCR Features
+
+- Automatic native PDF text extraction
+- Page-level OCR fallback
+- Image grayscale conversion
+- Automatic contrast enhancement
+- Image orientation correction
+- Page-level source references
+- Integration with hybrid retrieval and RAG
+
+### OCR System Requirements
+
+Install Tesseract OCR separately before processing
+scanned documents or images.
+
+Windows installation:
+
+    winget install --id UB-Mannheim.TesseractOCR --exact
+
+Linux (Ubuntu/Debian):
+
+    sudo apt-get install tesseract-ocr tesseract-ocr-eng
+
+The application automatically detects Tesseract through
+the system PATH or its default Windows installation path.
+
+A custom executable path can be configured through
+the TESSERACT_CMD environment variable.
+
+English OCR is supported by default.
+
+OCR accuracy depends on document quality, resolution,
+language and layout. Mixed text-and-image PDF pages
+and handwritten documents are not fully supported.
+

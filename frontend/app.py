@@ -1,4 +1,4 @@
-﻿
+
 import streamlit as st
 import requests
 
@@ -113,12 +113,12 @@ with st.sidebar:
     st.title("📂 Document Workspace")
 
     st.caption(
-        "Upload and analyze your documents"
+        "Upload PDFs, Word documents, text files and scanned images. OCR is applied automatically when needed."
     )
 
     uploaded_files = st.file_uploader(
         "Choose documents",
-        type=["pdf", "docx", "txt"],
+        type=["pdf", "docx", "txt", "png", "jpg", "jpeg"],
         accept_multiple_files=True
     )
 
