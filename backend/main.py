@@ -239,3 +239,44 @@ def detect_document_contradictions(
             status_code=400,
             detail=str(error)
         )
+
+
+from backend.services.hybrid_search import HybridSearchEngine
+
+
+class HybridSearchRequest(BaseModel):
+
+    query: str
+
+    top_k: int = Field(
+        default=5,
+        ge=1,
+        le=20
+    )
+
+
+@app.post("/hybrid-search")
+def hybrid_search(request: HybridSearchRequest):
+
+    try:
+
+        engine = HybridSearchEngine(vector_store)
+
+        results = engine.search(
+            query=request.query,
+            top_k=request.top_k
+        )
+
+        return {
+            "query": request.query,
+            "search_method": "BM25 + FAISS + RRF",
+            "total_results": len(results),
+            "results": results
+        }
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )

@@ -1,4 +1,4 @@
-
+﻿
 from backend.services.text_chunker import chunk_text
 from backend.services.vector_store import VectorStore
 from backend.services.llm_service import generate_answer
@@ -26,7 +26,7 @@ def index_document(document):
 
 
 def retrieve_context(question, top_k=3):
-    return vector_store.search(question, top_k)
+    return HybridSearchEngine(vector_store).search(question, top_k)
 
 
 def answer_question(question, top_k=3):
@@ -60,3 +60,6 @@ def get_document_statistics():
             for chunk in vector_store.chunks
         })
     }
+
+from backend.services.hybrid_search import HybridSearchEngine
+

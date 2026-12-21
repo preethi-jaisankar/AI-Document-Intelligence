@@ -207,13 +207,18 @@ from comparison_dashboard import render_comparison_dashboard
 
 workspace = st.sidebar.radio(
     "Select Workspace",
-    ["Document Q&A", "Compare Documents"]
+    ["Document Q&A", "Compare Documents", "Hybrid Search"]
 )
 
 if workspace == "Compare Documents":
     render_comparison_dashboard()
     st.stop()
 
+
+if workspace == "Hybrid Search":
+    from hybrid_search_dashboard import render_hybrid_search_dashboard
+    render_hybrid_search_dashboard()
+    st.stop()
 
 # Main application
 
@@ -309,4 +314,5 @@ if question:
             st.error(
                 f"Unable to generate answer: {error}"
             )
+
 
