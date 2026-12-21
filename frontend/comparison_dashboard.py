@@ -1,4 +1,4 @@
-﻿import json
+import json
 import requests
 import streamlit as st
 
@@ -326,6 +326,11 @@ def render_comparison_dashboard():
         col2.metric(
             "Potential Contradictions",
             nli["potential_contradictions"]
+        )
+
+        st.caption(
+            f"Unrelated pairs filtered: {nli.get('pairs_filtered', 0)} | "
+            f"Different explicit years skipped: {nli.get('scope_skipped', 0)}"
         )
 
         if nli.get("pair_limit_reached"):

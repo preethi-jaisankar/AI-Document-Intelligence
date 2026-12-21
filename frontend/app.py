@@ -67,12 +67,13 @@ def upload_document(file):
     return response.json()
 
 
-def ask_question(question):
+def ask_question(question, filenames=None):
     response = requests.post(
         f"{API_URL}/ask",
         json={
             "question": question,
-            "top_k": 3
+            "top_k": 3,
+            "filenames": filenames or []
         },
         timeout=180
     )
@@ -222,6 +223,30 @@ if workspace == "Hybrid Search":
 
 # Main application
 
+try:
+    document_response = requests.get(f"{API_URL}/documents", timeout=5)
+    document_response.raise_for_status()
+    indexed_names = document_response.json()["documents"]
+except (requests.RequestException, KeyError, ValueError):
+    st.error("Cannot load the document list. Start the backend and refresh.")
+    st.stop()
+
+qa_filenames = st.multiselect(
+    "Restrict answers to documents (optional)",
+    options=indexed_names,
+    key="qa_documents"
+)
+st.caption("Leave empty to search all indexed documents.")
+
+def show_answer_status(status):
+    labels = {
+        "quoted_answer": "Answer matched text in the retrieved evidence.",
+        "evidence_excerpt": "Evidence excerpt shown; verify the answer yourself.",
+        "insufficient_evidence": "No sufficiently matching evidence was found."
+    }
+    if status in labels:
+        st.caption(labels[status])
+
 st.title("🧠 AI Document Intelligence Assistant")
 
 st.markdown(
@@ -266,6 +291,7 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
 
         st.write(message["content"])
+        show_answer_status(message.get("answer_status"))
 
         display_sources(
             message.get("sources", [])
@@ -294,19 +320,21 @@ if question:
             with st.spinner(
                 "Analyzing documents..."
             ):
-                result = ask_question(question)
+                result = ask_question(question, qa_filenames)
 
             answer = result["answer"]
             sources = result.get("sources", [])
 
             st.write(answer)
+            show_answer_status(result.get("answer_status"))
 
             display_sources(sources)
 
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": answer,
-                "sources": sources
+                "sources": sources,
+                "answer_status": result.get("answer_status")
             })
 
         except requests.RequestException as error:

@@ -1,4 +1,4 @@
-﻿
+
 # AI Document Intelligence Assistant
 
 An AI-powered document analysis and question-answering
@@ -209,3 +209,23 @@ OCR accuracy depends on document quality, resolution,
 language and layout. Mixed text-and-image PDF pages
 and handwritten documents are not fully supported.
 
+## Evidence-aware document Q&A
+
+The Document Q&A workspace supports optional filename selection. Hybrid retrieval
+ranks candidates independently within each document, then applies heuristic semantic
+similarity and sentence-level keyword coverage checks. Explicit year mismatches
+are filtered when detectable. A generated answer must occur as a token sequence in
+the evidence; otherwise an evidence excerpt is returned. Queries without matching
+evidence receive an insufficient-evidence message. Multiple documents are reported
+separately rather than combined into one answer.
+
+The comparison workspace skips unrelated sentence pairs using lexical overlap
+and pairs with disjoint explicit years before natural language inference.
+These are heuristic safeguards, not factual verification or calibrated accuracy.
+They may miss relevant paraphrases or contradictions; human review is required.
+Filenames identify documents, so use unique names for distinct document versions.
+The current application is a local single-user demonstration, not an access-controlled service.
+
+Run the regression suite with Python 3.11:
+
+    python -m pytest tests -v

@@ -1,4 +1,4 @@
-﻿import math
+import math
 import re
 
 from collections import Counter
@@ -166,6 +166,9 @@ class HybridSearchEngine:
 
         if top_k < 1:
             raise ValueError("top_k must be positive.")
+
+        if self.vector_store.index is None:
+            return []
 
         total_chunks = self.vector_store.index.ntotal
 

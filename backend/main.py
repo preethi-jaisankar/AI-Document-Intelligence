@@ -35,6 +35,7 @@ MAX_FILE_SIZE = 20 * 1024 * 1024
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     top_k: int = Field(default=3, ge=1, le=10)
+    filenames: list[str] | None = Field(default=None, max_length=20)
 
 
 @app.get("/")
@@ -151,10 +152,10 @@ def ask_document(request: QuestionRequest):
             detail="Question cannot be empty."
         )
 
-    return answer_question(
-        question,
-        request.top_k
-    )
+    try:
+        return answer_question(question, request.top_k, request.filenames)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
 
 
 
