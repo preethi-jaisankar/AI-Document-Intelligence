@@ -207,3 +207,35 @@ def compare_uploaded_documents(request: ComparisonRequest):
             status_code=400,
             detail=str(error)
         )
+
+
+from backend.services.document_contradiction_analyzer import (
+    DocumentContradictionAnalyzer
+)
+
+
+@app.post("/contradictions")
+def detect_document_contradictions(
+    request: ComparisonRequest
+):
+
+    try:
+
+        comparison = DocumentComparator(
+            vector_store
+        ).compare_documents(
+            query=request.query,
+            filenames=request.filenames,
+            top_k=request.top_k
+        )
+
+        analyzer = DocumentContradictionAnalyzer()
+
+        return analyzer.analyze(comparison)
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )

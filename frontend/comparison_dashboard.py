@@ -265,3 +265,126 @@ def render_comparison_dashboard():
         file_name="document_comparison_report.json",
         mime="application/json"
     )
+
+
+    st.divider()
+
+    st.subheader("AI Contradiction Detection")
+
+    st.caption(
+        "Use Natural Language Inference to identify "
+        "potentially conflicting statements."
+    )
+
+    if st.button("Detect Potential Contradictions"):
+
+        st.session_state.pop("nli_result", None)
+
+        try:
+
+            with st.spinner(
+                "AI is analyzing statement relationships..."
+            ):
+
+                response = requests.post(
+                    f"{API_URL}/contradictions",
+                    json={
+                        "query": result["query"],
+                        "filenames": [
+                            document["filename"]
+                            for document in result["comparison"]
+                        ],
+                        "top_k": top_k
+                    },
+                    timeout=300
+                )
+
+                response.raise_for_status()
+
+                st.session_state.nli_result = {
+                    "comparison": result,
+                    "data": response.json()
+                }
+
+        except requests.RequestException as error:
+
+            st.error(f"AI analysis failed: {error}")
+
+    saved_nli = st.session_state.get("nli_result")
+
+    if saved_nli and saved_nli["comparison"] == result:
+
+        nli = saved_nli["data"]
+
+        col1, col2 = st.columns(2)
+
+        col1.metric(
+            "Statement Pairs Analyzed",
+            nli["pairs_analyzed"]
+        )
+
+        col2.metric(
+            "Potential Contradictions",
+            nli["potential_contradictions"]
+        )
+
+        if nli.get("pair_limit_reached"):
+            st.info("The analysis reached its statement-pair limit.")
+
+        if not nli["findings"]:
+
+            st.info(
+                "No potential contradictions were detected "
+                "among the analyzed statement pairs."
+            )
+
+        for index, finding in enumerate(
+            nli["findings"], start=1
+        ):
+
+            with st.expander(
+                f"Potential Conflict {index}",
+                expanded=True
+            ):
+
+                st.warning(
+                    f"Model score: "
+                    f"{finding['model_score']:.2%}"
+                )
+
+                col_a, col_b = st.columns(2)
+
+                with col_a:
+
+                    st.markdown(
+                        f"**{finding['document_a']}**"
+                    )
+
+                    st.write(finding["statement_a"])
+
+                    if finding["page_a"] is not None:
+                        st.caption(f"Page: {finding['page_a']}")
+
+                with col_b:
+
+                    st.markdown(
+                        f"**{finding['document_b']}**"
+                    )
+
+                    st.write(finding["statement_b"])
+
+                    if finding["page_b"] is not None:
+                        st.caption(f"Page: {finding['page_b']}")
+
+        st.caption(
+            "AI predictions require human verification. "
+            "Different dates, policies and contexts may "
+            "explain apparent contradictions."
+        )
+
+        st.download_button(
+            "Download AI Contradiction Report",
+            data=json.dumps(nli, indent=4, ensure_ascii=False),
+            file_name="contradiction_report.json",
+            mime="application/json"
+        )
