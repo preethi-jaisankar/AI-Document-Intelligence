@@ -1,4 +1,4 @@
-
+﻿
 # AI Document Intelligence Assistant
 
 An AI-powered document analysis and question-answering
@@ -58,25 +58,25 @@ User Question
 ## Project Structure
 
     AI-Document-Intelligence/
-    ├── backend/
-    │   ├── main.py
-    │   ├── embeddings.py
-    │   ├── rag_pipeline.py
-    │   └── services/
-    │       ├── document_processor.py
-    │       ├── text_chunker.py
-    │       ├── vector_store.py
-    │       └── llm_service.py
-    ├── frontend/
-    │   └── app.py
-    ├── data/
-    │   ├── uploads/
-    │   └── vector_store/
-    ├── tests/
-    │   └── test_document.py
-    ├── requirements.txt
-    ├── .gitignore
-    └── README.md
+    â”œâ”€â”€ backend/
+    â”‚   â”œâ”€â”€ main.py
+    â”‚   â”œâ”€â”€ embeddings.py
+    â”‚   â”œâ”€â”€ rag_pipeline.py
+    â”‚   â””â”€â”€ services/
+    â”‚       â”œâ”€â”€ document_processor.py
+    â”‚       â”œâ”€â”€ text_chunker.py
+    â”‚       â”œâ”€â”€ vector_store.py
+    â”‚       â””â”€â”€ llm_service.py
+    â”œâ”€â”€ frontend/
+    â”‚   â””â”€â”€ app.py
+    â”œâ”€â”€ data/
+    â”‚   â”œâ”€â”€ uploads/
+    â”‚   â””â”€â”€ vector_store/
+    â”œâ”€â”€ tests/
+    â”‚   â””â”€â”€ test_document.py
+    â”œâ”€â”€ requirements.txt
+    â”œâ”€â”€ .gitignore
+    â””â”€â”€ README.md
 
 ## Installation
 
@@ -152,9 +152,10 @@ sample.pdf, Page 1
 
 ## Author
 
-Preethi Reddy J
+Preethi J
 
 M.Tech - Software Engineering
 
 Developed as an AI and Software Engineering
 portfolio project.
+
