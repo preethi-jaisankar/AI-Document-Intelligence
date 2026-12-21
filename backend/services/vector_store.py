@@ -1,4 +1,4 @@
-
+﻿
 import json
 from pathlib import Path
 from threading import RLock
@@ -168,3 +168,53 @@ class VectorStore:
                     })
 
             return results
+    def list_documents(self):
+
+        with self.lock:
+
+            return sorted({
+                chunk["filename"]
+                for chunk in self.chunks
+            })
+
+
+    def search_by_document(self, query, filename, top_k=3):
+
+        with self.lock:
+
+            if self.index is None or not self.chunks:
+                return []
+
+            if not query.strip() or top_k <= 0:
+                return []
+
+            document_indices = [
+                index
+                for index, chunk in enumerate(self.chunks)
+                if chunk["filename"] == filename
+            ]
+
+            if not document_indices:
+                return []
+
+            query_embedding = generate_embeddings([query])
+
+            results = []
+
+            for index in document_indices:
+
+                vector = self.index.reconstruct(index)
+
+                score = float(query_embedding[0] @ vector)
+
+                results.append({
+                    **self.chunks[index],
+                    "score": score
+                })
+
+            results.sort(
+                key=lambda item: item["score"],
+                reverse=True
+            )
+
+            return results[:top_k]

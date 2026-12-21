@@ -156,3 +156,54 @@ def ask_document(request: QuestionRequest):
         request.top_k
     )
 
+
+
+from pydantic import BaseModel, Field
+from backend.rag_pipeline import vector_store
+from backend.services.document_comparator import DocumentComparator
+from backend.services.difference_analyzer import DifferenceAnalyzer
+
+
+class ComparisonRequest(BaseModel):
+
+    query: str
+    filenames: list[str]
+    top_k: int = Field(default=3, ge=1, le=20)
+
+
+@app.get("/documents")
+def list_available_documents():
+
+    documents = vector_store.list_documents()
+
+    return {
+        "total_documents": len(documents),
+        "documents": documents
+    }
+
+
+@app.post("/compare")
+def compare_uploaded_documents(request: ComparisonRequest):
+
+    try:
+
+        comparator = DocumentComparator(vector_store)
+
+        result = comparator.compare_documents(
+            query=request.query,
+            filenames=request.filenames,
+            top_k=request.top_k
+        )
+
+        analyzer = DifferenceAnalyzer()
+
+        result["analysis"] = analyzer.analyze(result)
+
+        return result
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
