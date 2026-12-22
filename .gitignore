@@ -1,21 +1,62 @@
+# Virtual environments
 .venv/
-.venv311/
 venv/
-env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private documents and vector storage
+data/
+uploads/
+models/
+*.pdf
+*.docx
+*.faiss
+*.npy
+
+# Editor files
+.vscode/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+# Virtual environments
+.venv/
+.venv*/
+venv/
+
+# Python cache
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Private documents and generated data
+data/
+uploads/
+models/
+*.pdf
+*.docx
+*.faiss
+*.npy
+
+# Secrets
 .env
 .env.*
-data/
-.streamlit/secrets.toml
+!.env.example
+
+# Local files
 .vscode/
-README_backup/
-gitignore_backup/
-.cache/
-models/
 *.log
-*.tmp
-requirements_backup/
 image.png
-sample.pdf
+gitignore_backup
+README_backup
+requirements_backup
