@@ -1,10 +1,16 @@
 AI DOCUMENT INTELLIGENCE AND RESEARCH ASSISTANT
 
 Developer: Preethi J
+
 Degree: M.Tech Software Engineering
+
 Project Name: DocIntel AI
+
 Programming Language: Python
+
 Domain: Artificial Intelligence, Natural Language Processing and Software Engineering
+
+
 
 
 1. INTRODUCTION
