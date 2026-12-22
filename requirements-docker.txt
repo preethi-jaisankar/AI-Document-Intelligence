@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+pymupdf
+numpy
+faiss-cpu
+sentence-transformers
+ollama
+streamlit
+requests
+pandas
+python-docx
+pytesseract
+Pillow
+scikit-learn

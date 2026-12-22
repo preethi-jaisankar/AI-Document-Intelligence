@@ -1,0 +1,43 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+
+    container_name: ai-document-backend
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    environment:
+      OLLAMA_HOST: http://host.docker.internal:11434
+      TESSERACT_CMD: /usr/bin/tesseract
+      HF_HOME: /app/models
+
+    volumes:
+      - ./data:/app/data
+      - model_cache:/app/models
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+
+    container_name: ai-document-frontend
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    environment:
+      API_URL: http://backend:8000
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+volumes:
+  model_cache:
